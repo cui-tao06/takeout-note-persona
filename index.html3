@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8eedf">
+<title>测测你的外卖备注，暴露了哪种隐藏人格</title>
+<style>
+:root{
+  color-scheme:light; --bg:#f8eedf; --paper:#fffaf0; --ink:#3d281f; --muted:#6e5143;
+  --red:#a33b26; --orange:#be4b31; --line:#d7b89f; --pale:#f9e6d8;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"PingFang SC","Microsoft YaHei",monospace;
+  --body:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--body);background:radial-gradient(ellipse at 50% 0,#fff8eb,transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='.7' fill='%23976041' opacity='.16'/%3E%3C/svg%3E"),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3,p,blockquote{margin:0}
+.app{width:min(100%,510px);min-height:100vh;min-height:100svh;margin:auto;padding:clamp(16px,5vw,30px) clamp(12px,5vw,30px) max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.mast{min-height:29px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:2px;color:var(--muted);font-size:.72rem;letter-spacing:.1em}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink)}
+.brand svg{width:22px;height:22px;color:var(--red)}
+.series{font-family:var(--mono);white-space:nowrap}
+.screen{animation:appear .22s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.hero,.question-box{background:var(--paper);border:1px solid var(--line);border-radius:23px;box-shadow:0 10px 24px #7c3c1b12}
+.hero{text-align:center;overflow:hidden;padding:0 clamp(16px,5vw,29px) 24px}
+.art{display:block;width:min(100%,320px);height:auto;margin:12px auto 4px}
+.kicker{display:inline-block;padding:4px 10px;border:1px solid #e5b8a1;border-radius:99px;color:var(--red);background:#fff3e6;font-family:var(--mono);font-weight:750;font-size:.71rem;letter-spacing:.14em}
+h1{font-size:clamp(1.7rem,7.65vw,2.58rem);letter-spacing:-.045em;font-weight:900;line-height:1.27;margin:11px 0}
+h1 span{display:block;color:var(--red)}
+.intro{font-size:clamp(.84rem,3.5vw,1rem);line-height:1.74;color:var(--muted)}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:48px;padding:10px 12px;border-radius:12px;font-size:.93rem;font-weight:800;line-height:1.4}
+.primary{background:var(--red);border:1px solid var(--red);color:#fffaf2;box-shadow:0 3px 0 #742c20}
+.secondary{background:var(--paper);border:1px solid #b58c73;color:var(--ink)}
+.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #742c20}
+.start{width:100%;margin-top:19px}.start span{font-size:1.08rem}
+.meta{font-family:var(--mono);color:var(--muted);font-size:.71rem;margin-top:13px;letter-spacing:.08em}
+.question-box{padding:clamp(15px,4.8vw,24px)}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--red);font-family:var(--mono);font-size:.79rem;font-weight:750}
+.q-top span+span{color:var(--muted);letter-spacing:.08em}
+.progress{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:9px 0 22px}
+.progress i{height:5px;background:#eedccc;border-radius:99px}
+.progress .done{background:#d98a6b}.progress .current{background:var(--red)}
+h2:focus,h3:focus{outline:none}
+#question-text{font-size:clamp(1.32rem,5.8vw,1.9rem);line-height:1.43;letter-spacing:-.025em;min-height:2.87em;margin-bottom:14px}
+.options{display:grid;gap:8px}
+.option{width:100%;text-align:left;display:grid;grid-template-columns:28px 1.2em minmax(0,1fr);gap:8px;align-items:center;min-height:54px;padding:10px 11px;background:#fffdf7;border:1px solid #dcc0aa;border-radius:11px;font-size:clamp(.88rem,3.6vw,1rem);line-height:1.47}
+.option .letter{display:grid;place-items:center;min-height:28px;border-radius:7px;background:#f6e6d7;color:#81402e;font-family:var(--mono);font-size:.81rem;font-weight:850}
+.option-emoji{text-align:center;font-size:1em;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",var(--body)}
+.option.chosen,.option:active{background:#fae5d7;border-color:var(--red)}
+.option.chosen .letter{background:var(--red);color:white}
+@media (hover:hover){.option:not(:disabled):hover,.secondary:hover{background:#fbecdf}.primary:hover{background:#8f3020}}
+.hint{text-align:center;font-size:.74rem;color:var(--muted);margin-top:14px}
+.receipt{--accent:#a33b26;--tint:#fae7d8;position:relative;background:var(--paper);box-shadow:0 9px 25px #7138131d;padding:10px;margin:0 0 9px}
+.receipt[data-type="careful"]{--accent:#8d4424;--tint:#f6e6d9}
+.receipt[data-type="gentle"]{--accent:#953d44;--tint:#fae6e1}
+.receipt[data-type="thoughtful"]{--accent:#845119;--tint:#f8ecd5}
+@media (prefers-reduced-motion:no-preference){
+  #result:not([hidden]) .receipt{animation:receipt-print .8s ease-out 1}
+}
+@keyframes receipt-print{from{clip-path:inset(0 -25px 100% -25px)}to{clip-path:inset(0 -25px -25px -25px)}}
+.receipt::after{content:"";position:absolute;top:100%;inset-inline:0;height:6px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) 0 0/12px 12px repeat-x,linear-gradient(225deg,var(--paper) 25%,transparent 25%) 0 0/12px 12px repeat-x;pointer-events:none}
+.receipt-inner{border:1px dashed #b89a84;padding:clamp(12px,4vw,22px)}
+.receipt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px dashed #bb9d86;font-family:var(--mono)}
+.receipt-top h2{font-size:clamp(.79rem,3.6vw,.98rem);letter-spacing:.03em}
+.serial{font-size:.68rem;color:var(--muted);white-space:nowrap}
+.result-heading{position:relative;padding:10px 0 10px}
+.badge{display:inline-block;padding:3px 8px;border-radius:4px;background:var(--tint);color:var(--accent);font-size:.76rem;font-weight:800;font-family:var(--mono)}
+.stamp{width:44px;height:44px;position:absolute;right:1px;top:6px;transform:rotate(10deg);border:1px solid currentColor;color:var(--accent);border-radius:50%;display:grid;place-items:center;opacity:.8}
+.result-name{font-family:var(--mono);font-size:clamp(1.63rem,7.9vw,2.65rem);font-weight:900;letter-spacing:-.06em;line-height:1.21;color:var(--accent);margin-top:5px}
+.secondary-persona{margin-top:5px;color:var(--muted);font-size:.78rem;font-weight:750;line-height:1.5}
+.blend{margin:6px 0 7px;padding:6px 8px;background:var(--tint);border-radius:6px}
+.blend .label{margin:0 0 2px}
+.blend p{font-size:clamp(.8rem,3.35vw,.93rem);line-height:1.55}
+.result-title{font-family:var(--mono);font-size:clamp(.95rem,4.03vw,1.25rem);font-weight:850;line-height:1.48;margin-top:3px}
+.quote{position:relative;background:var(--tint);border-left:3px solid var(--accent);color:var(--accent);padding:7px 10px;font-weight:790;font-size:clamp(.83rem,3.6vw,1rem);line-height:1.5;border-radius:0 6px 6px 0}
+.detail,.advice{font-size:clamp(.84rem,3.45vw,.97rem);line-height:1.59}
+.detail{margin-top:9px}
+.receipt-extra{margin-top:9px;border-top:1px dashed #bb9d86;padding-top:7px}
+.receipt-extra .label{margin:0 0 5px}
+.vote-list{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+.vote-row{display:grid;grid-template-columns:3.5em minmax(0,1fr) 2.6em;align-items:center;gap:8px;font-size:.76rem;line-height:1.5}
+.vote-track{display:block;overflow:hidden;height:6px;border-radius:10px;background:#efdfd1}
+.vote-track i{display:block;height:100%;border-radius:inherit;background:#d8a98d}
+.vote-row.winner{color:var(--red);font-weight:850}
+.vote-row.winner .vote-track i{background:var(--red)}
+.vote-count{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.match-row{font-size:clamp(.8rem,3.3vw,.9rem);line-height:1.52}
+.match-row+.match-row{margin-top:3px}
+.match-row strong{color:var(--accent)}
+.tip{margin-top:9px;border-top:1px dashed #bb9d86;padding-top:7px}
+.label{color:var(--accent);font-weight:870;font-size:.73rem;font-family:var(--mono);letter-spacing:.06em;display:block;margin-bottom:3px}
+.receipt-foot{margin-top:8px;border-top:1px dashed #bb9d86;padding-top:7px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.barcode{width:73px;height:15px;background:repeating-linear-gradient(90deg,#523829 0 2px,transparent 2px 4px,#523829 4px 5px,transparent 5px 7px,#523829 7px 10px,transparent 10px 13px);opacity:.72}
+.receipt-foot small{font-size:.65rem;color:var(--muted)}
+.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.47fr) minmax(0,1.17fr);gap:8px;margin-top:12px}
+.actions button{padding-inline:6px}
+@media (max-width:390px){.actions{gap:6px}.actions button{font-size:.81rem}}
+.copy-status{text-align:center;color:var(--muted);font-size:.77rem;margin-top:6px}
+.copy-status:empty{margin:0}
+.manual{margin-top:8px}
+.manual label{display:block;font-size:.8rem;margin-bottom:5px}
+.manual textarea{width:100%;min-height:65px;border:1px solid #b58c73;padding:8px;border-radius:6px;background:var(--paper);color:var(--ink);font:inherit}
+.page-foot{text-align:center;color:var(--muted);font-size:.7rem;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="mast">
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M6 3h12l2 4v14l-3-2-3 2-2-2-2 2-3-2-3 2V7zM4 7h16M8 11h8m-8 4h6" stroke-linecap="round" stroke-linejoin="round"/></svg>外卖备注研究所</div>
+    <span class="series">日常趣味测试</span>
+  </header>
+  <section id="home" class="hero screen" aria-labelledby="home-title">
+    <svg class="art" viewBox="0 0 320 164" aria-hidden="true" fill="none">
+      <defs><pattern id="dot-grid" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1" fill="#cb8061" opacity=".36"/></pattern></defs>
+      <ellipse cx="156" cy="82" rx="124" ry="73" fill="#fae6d2"/>
+      <ellipse cx="156" cy="82" rx="124" ry="73" fill="url(#dot-grid)"/>
+      <ellipse cx="165" cy="143" rx="99" ry="9" fill="#d68c65" opacity=".21"/>
+      <g stroke="#a94b32" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M107 54v-9c0-17 12-28 26-28s26 11 26 28v9" stroke-width="3"/>
+        <path d="M86 50h95l7 85-12 6H85l-8-6z" fill="#e69064"/>
+        <path d="M86 50h89l4 90H85L77 135z" fill="#efad7c"/>
+        <path d="M91 53l-6 84m13-72h18" opacity=".53"/>
+        <path d="M105 92h45m-45 8h32" opacity=".7"/>
+        <path d="M37 62h13m-6-7v14m228 25h13m-6-7v14m-33-71h10m-5-5v10"/>
+        <path d="M56 109l6 6-6 6-6-6zM270 57l5 5-5 5-5-5z" fill="#f3ac75"/>
+      </g>
+      <g transform="rotate(12 198 93)">
+        <path d="M167 50h69v89l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-6 5z" fill="#b9664a" opacity=".18" transform="translate(4 4)"/>
+        <path d="M167 50h69v89l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-6 5z" fill="#fff9ea" stroke="#ac5339" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M176 74h51m-51 40h51" stroke="#ac5339" stroke-dasharray="3 3"/>
+        <path d="M177 84h27m-27 8h35m-35 8h20" stroke="#a85842" stroke-width="2" stroke-linecap="round"/>
+        <path d="M215 89l4 4 8-9" stroke="#b4533e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="201.5" y="67" text-anchor="middle" fill="#973c2b" style="font: bold 9px ui-monospace, monospace;letter-spacing:1px">ORDER</text>
+        <path d="M179 120v8m4-8v8m4-8v8m3-8v8m5-8v8m3-8v8m5-8v8m3-8v8m4-8v8m5-8v8m3-8v8m5-8v8" stroke="#724435" stroke-width="1.1"/>
+      </g>
+    </svg>
+    <span class="kicker">今日小测</span>
+    <h1 id="home-title">测测你的外卖备注，<span>暴露了哪种隐藏人格</span></h1>
+    <p class="intro">每天点外卖写的那行小字，<br>藏着连你自己都没注意的性格</p>
+    <button id="start" class="primary start" type="button">开始测试 <span aria-hidden="true">→</span></button>
+    <p class="meta">8 道题 · 生成一张外卖小票</p>
+  </section>
+
+  <section id="quiz" class="question-box screen" aria-labelledby="question-text" hidden>
+    <div class="q-top"><span id="step"></span><span>外卖备注小测</span></div>
+    <div id="progress" class="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"></div>
+    <div id="question-panel">
+      <h2 id="question-text" tabindex="-1"></h2>
+      <div id="options" class="options" aria-labelledby="question-text" role="group"></div>
+    </div>
+    <p class="hint">点选后自动进入下一题</p>
+  </section>
+
+  <section id="result" class="screen" aria-labelledby="result-name" hidden>
+    <article id="receipt" class="receipt" aria-labelledby="receipt-title">
+      <div class="receipt-inner">
+        <header class="receipt-top"><h2 id="receipt-title">外卖备注人格鉴定小票</h2><span id="serial" class="serial"></span></header>
+        <div class="result-heading">
+          <span id="type-badge" class="badge"></span>
+          <span class="stamp" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19 5.7 13a4 4 0 0 1 5.7-5.6l.6.6.6-.6a4 4 0 0 1 5.7 5.6Z"/><path d="M19.5 4.5v3m-1.5-1.5h3"/></svg></span>
+          <h3 id="result-name" class="result-name" tabindex="-1"></h3>
+          <p id="secondary-persona" class="secondary-persona" hidden></p>
+          <section id="blend" class="blend" aria-labelledby="blend-title" hidden>
+            <h4 id="blend-title" class="label">综合解读</h4>
+            <p id="blend-text"></p>
+          </section>
+          <p id="result-title" class="result-title"></p>
+        </div>
+        <blockquote id="result-quote" class="quote"></blockquote>
+        <p id="result-detail" class="detail"></p>
+        <section class="receipt-extra" aria-labelledby="vote-title">
+          <h4 id="vote-title" class="label">四系占比</h4>
+          <ul id="vote-list" class="vote-list"></ul>
+        </section>
+        <section class="receipt-extra" aria-labelledby="match-title">
+          <h4 id="match-title" class="label">配对参考</h4>
+          <p id="match-best" class="match-row"></p>
+          <p id="match-hard" class="match-row"></p>
+        </section>
+        <div class="tip"><span class="label">今日小建议</span><p id="result-advice" class="advice"></p></div>
+        <footer class="receipt-foot"><div class="barcode" aria-hidden="true"></div><small>本测试仅供娱乐参考，不是心理诊断</small></footer>
+      </div>
+    </article>
+    <div class="actions">
+      <button id="again" class="secondary" type="button">重新测一次</button>
+      <button id="copy" class="primary" type="button">复制结果发朋友圈</button>
+      <button id="share" class="secondary" type="button">发给朋友测测</button>
+    </div>
+    <p id="copy-status" class="copy-status" role="status"></p>
+    <div id="manual" class="manual" hidden>
+      <label for="manual-text">长按下方文字，选择复制</label>
+      <textarea id="manual-text" readonly rows="2"></textarea>
+    </div>
+  </section>
+
+  <footer id="page-footer" class="page-foot">本测试仅供娱乐参考，不是心理诊断</footer>
+  <noscript><p class="page-foot">请启用 JavaScript 后开始测试。</p></noscript>
+</main>
+<script>
+'use strict';
+const questions = [
+  ['点外卖下单前，备注栏你一般？', [
+    '什么都不写，直接下单', '写一句"谢谢骑手，辛苦了"',
+    '不要辣、少油、米饭换粥，写得清清楚楚', '葱花放一边、酱料分装、餐具多要一份，分行写好'
+  ]],
+  ['备注被商家漏看了（比如还是放了香菜），你会？', [
+    '算了，下次注意就行', '自己挑出来，不想麻烦商家重做',
+    '找客服说一声，下次一定备注清楚', '记下来，下次备注写得更具体，连位置都标好'
+  ]],
+  ['深夜加购不付款的购物车里，一般装的是？', [
+    '想吃但懒得点的，随缘', '给朋友、家人顺手加的',
+    '对比了三家才放进来的', '凑满减算好的，一分都不能差'
+  ]],
+  ['看到"备注最多只能写 30 个字"，你会？', [
+    '正好，写多了也麻烦', '删掉客气话，留一句谢谢',
+    '精简成关键词，信息不能少', '分两单下，备注必须写全'
+  ]],
+  ['骑手提前打电话说到了，你会？', [
+    '让他放门口就行', '说声谢谢，让他路上慢点',
+    '核对一遍东西齐不齐再挂电话', '提醒他轻放，汤别洒了'
+  ]],
+  ['朋友让你帮他点一份，你会？', [
+    '按他平时吃的随便点', '先问他今天想吃点什么热乎的',
+    '问清忌口、辣度、要不要餐具再下单', '备注里把他的要求一条条写好'
+  ]],
+  ['外卖到了，发现多送了一份小菜，你会？', [
+    '吃了，运气不错', '想着下次多照顾这家生意',
+    '看一眼账单确认是不是算错了', '拍照记下来，这家备注可以少写一句了'
+  ]],
+  ['如果只能用一句话形容你点外卖的风格，是？', [
+    '能吃就行，不纠结', '吃什么不重要，开心最重要',
+    '提前想好，点得明白', '每个细节都安排好才安心'
+  ]]
+];
+
+const profiles = {
+  careful: {
+    group: '细致系', name: '备注写满型', serial: '01',
+    title: '那行备注，是你给生活的说明书',
+    quote: '把话说清楚了，这顿饭吃着才安心。',
+    detail: '不要辣、少油、多醋、米饭换粥——你不是挑剔，只是把话说清楚了，这顿饭吃着才安心。',
+    advice: '下次点单试试少写一句，看看不写清楚的那顿饭，是不是也没那么糟。'
+  },
+  relaxed: {
+    group: '松弛系', name: '一个字不写型', serial: '04',
+    title: '不写备注，是你给自己的松绑',
+    quote: '把力气留给更重要的事。',
+    detail: '吃什么都行，送到就行——你不是没要求，是觉得为一顿饭纠结不值当，把力气留给更重要的事。',
+    advice: '今天这顿就按心情点一次，点那个你一直想吃又没下手的。'
+  },
+  gentle: {
+    group: '温柔系', name: '只写谢谢型', serial: '03',
+    title: '你的一句谢谢，比备注本身更暖',
+    quote: '这份温柔就是你待人的方式。',
+    detail: '备注里永远有一句谢谢骑手——你对谁都客客气气的，这份温柔就是你待人的方式。',
+    advice: '今天也对自己说一句谢谢，谢谢自己好好吃饭。'
+  },
+  thoughtful: {
+    group: '周到系', name: '备注写小作文型', serial: '02',
+    title: '你的周到，是藏在细节里的体贴',
+    quote: '希望自己的心意能被原原本本地收到。',
+    detail: '连"葱花放一边"都要分三行写——你不是事儿多，是希望自己的心意能被原原本本地收到。',
+    advice: '下次备注少写一行，把省下的力气留给自己。'
+  }
+};
+
+const matchups = {
+  careful: [
+    ['周到系', '你们俩点单能凑出一份说明书，互相都觉得对方靠谱。'],
+    ['松弛系', '一个什么都想写清楚，一个什么都不想写，点单能聊半天。']
+  ],
+  thoughtful: [
+    ['细致系', '你们俩点单能凑出一份说明书，互相都觉得对方靠谱。'],
+    ['温柔系', '一个怕漏掉细节，一个怕麻烦别人，磨合一下就好了。']
+  ],
+  relaxed: [
+    ['温柔系', '你们俩凑一起点单最省事，谁都不较真，吃得开心就行。'],
+    ['细致系', '一个什么都不想写，一个什么都想写清楚，点单能聊半天。']
+  ],
+  gentle: [
+    ['松弛系', '你们俩凑一起点单最省事，谁都不较真，吃得开心就行。'],
+    ['周到系', '一个怕麻烦别人，一个怕漏掉细节，磨合一下就好了。']
+  ]
+};
+
+const blendDescriptions = {
+  careful: {
+    thoughtful: '你把事情交代得清清楚楚，身边的人跟着你点单都特别安心。',
+    gentle: '你做事细致，对人又客气，跟你一起吃饭最省心。',
+    relaxed: '大事上你一点不含糊，小事上又懒得纠结，分得特别清。'
+  },
+  thoughtful: {
+    careful: '你想得周到，做得也细致，别人还没开口你已经安排好了。',
+    gentle: '你处处替别人想周到，连一句谢谢也不忘说。',
+    relaxed: '你安排得面面俱到，但心态很松，累不着自己。'
+  },
+  gentle: {
+    relaxed: '你对谁都客客气气的，什么事都不较真，相处起来最舒服。',
+    careful: '你嘴上客气，心里有数，温柔里藏着细致。',
+    thoughtful: '你既会照顾别人的感受，也会把事情安排妥当。'
+  },
+  relaxed: {
+    gentle: '你什么都不较真，对人还这么客气，跟你待着最轻松。',
+    careful: '你平时随缘，真到要紧的时候一点都不含糊。',
+    thoughtful: '你看着随性，其实心里都安排好了，只是懒得说出来。'
+  }
+};
+
+// A、B、C、D 对应的人设；平票严格按优先级取第一个。
+const optionTypes = ['relaxed', 'gentle', 'careful', 'thoughtful'];
+const optionEmoji = ['😌', '🙏', '📝', '🧾'];
+const priority = ['careful', 'thoughtful', 'gentle', 'relaxed'];
+function countVotes(answers) {
+  const votes = { careful: 0, thoughtful: 0, gentle: 0, relaxed: 0 };
+  for (const type of answers) votes[type] += 1;
+  return votes;
+}
+function getWinner(answers) {
+  const votes = countVotes(answers);
+  const max = Math.max(...Object.values(votes));
+  return priority.find(type => votes[type] === max);
+}
+
+const $ = id => document.getElementById(id);
+const screens = ['home', 'quiz', 'result'];
+const progress = $('progress');
+const options = $('options');
+const dots = questions.map(() => progress.appendChild(document.createElement('i')));
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let answers = [];
+let locked = false;
+let current = null;
+let run = 0;
+
+function route(screen) {
+  for (const id of screens) $(id).hidden = id !== screen;
+  $('page-footer').hidden = screen === 'result';
+  window.scrollTo(0, 0);
+}
+
+function begin() {
+  run++;
+  answers = [];
+  locked = false;
+  current = null;
+  $('copy-status').textContent = '';
+  $('manual').hidden = true;
+  $('manual-text').value = '';
+  $('copy').textContent = '复制结果发朋友圈';
+  $('copy').disabled = false;
+  $('share').textContent = '发给朋友测测';
+  $('share').disabled = false;
+  route('quiz');
+  showQuestion();
+}
+
+function showQuestion() {
+  const i = answers.length;
+  const [question, choices] = questions[i];
+  const step = `第 ${i + 1} / ${questions.length} 题`;
+  $('step').textContent = step;
+  progress.setAttribute('aria-valuenow', String(i + 1));
+  progress.setAttribute('aria-valuetext', step);
+  dots.forEach((dot, j) => { dot.className = j < i ? 'done' : j === i ? 'current' : ''; });
+  $('question-text').textContent = question;
+  options.replaceChildren();
+  choices.forEach((choice, j) => {
+    const btn = document.createElement('button');
+    const letter = document.createElement('span');
+    const emoji = document.createElement('span');
+    const word = document.createElement('span');
+    btn.type = 'button';
+    btn.className = 'option';
+    letter.className = 'letter';
+    letter.textContent = 'ABCD'[j];
+    emoji.className = 'option-emoji';
+    emoji.setAttribute('aria-hidden', 'true');
+    emoji.textContent = optionEmoji[j];
+    word.textContent = choice;
+    btn.append(letter, emoji, word);
+    btn.addEventListener('click', () => {
+      if (locked || answers.length !== i) return;
+      locked = true;
+      answers.push(optionTypes[j]);
+      btn.classList.add('chosen');
+      for (const el of options.children) el.disabled = true;
+      window.setTimeout(() => {
+        if (answers.length === questions.length) showResult();
+        else {
+          locked = false;
+          showQuestion();
+        }
+      }, reducedMotion.matches ? 0 : 170);
+    });
+    options.append(btn);
+  });
+  window.scrollTo(0, 0);
+  $('question-text').focus({ preventScroll: true });
+}
+
+function showVotes(winner) {
+  const votes = countVotes(answers);
+  const ordered = [...priority].sort((a, b) =>
+    votes[b] - votes[a] || priority.indexOf(a) - priority.indexOf(b)
+  );
+  const list = $('vote-list');
+  list.replaceChildren();
+  for (const type of ordered) {
+    const row = document.createElement('li');
+    const name = document.createElement('span');
+    const track = document.createElement('span');
+    const fill = document.createElement('i');
+    const count = document.createElement('span');
+    row.className = type === winner ? 'vote-row winner' : 'vote-row';
+    name.textContent = profiles[type].group;
+    track.className = 'vote-track';
+    track.setAttribute('aria-hidden', 'true');
+    fill.style.width = (votes[type] / questions.length * 100) + '%';
+    track.append(fill);
+    count.className = 'vote-count';
+    count.textContent = votes[type] + ' 票';
+    row.append(name, track, count);
+    list.append(row);
+  }
+}
+
+function showMatch(node, label, match) {
+  const lead = document.createElement('strong');
+  lead.textContent = label + '：' + match[0];
+  node.replaceChildren(lead, document.createTextNode(' ' + match[1]));
+}
+
+function getSecondary(answers, winner) {
+  const votes = countVotes(answers);
+  let secondary = null;
+  let best = 0;
+  for (const type of priority) {
+    if (type !== winner && votes[type] > best) {
+      secondary = type;
+      best = votes[type];
+    }
+  }
+  return secondary;
+}
+
+function showBlend(winner) {
+  const secondary = getSecondary(answers, winner);
+  const line = $('secondary-persona');
+  const blend = $('blend');
+  line.hidden = blend.hidden = secondary === null;
+  line.textContent = secondary === null ? '' :
+    '辅人格：' + profiles[secondary].group + '「' + profiles[secondary].name + '」';
+  $('blend-text').textContent = secondary === null ? '' : blendDescriptions[winner][secondary];
+}
+
+function showResult() {
+  const winner = getWinner(answers);
+  current = profiles[winner];
+  $('receipt').dataset.type = winner;
+  $('serial').textContent = 'NO. ' + current.serial;
+  $('type-badge').textContent = current.group;
+  $('result-name').textContent = current.name;
+  showBlend(winner);
+  $('result-title').textContent = current.title;
+  $('result-quote').textContent = '“' + current.quote + '”';
+  $('result-detail').textContent = current.detail;
+  showVotes(winner);
+  showMatch($('match-best'), '最合拍', matchups[winner][0]);
+  showMatch($('match-hard'), '最难磨合', matchups[winner][1]);
+  $('result-advice').textContent = current.advice;
+  route('result');
+  $('result-name').focus({ preventScroll: true });
+}
+
+function legacyCopy(value) {
+  const input = document.createElement('textarea');
+  input.value = value;
+  input.readOnly = true;
+  input.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;font-size:16px;pointer-events:none';
+  document.body.append(input);
+  try {
+    input.focus({ preventScroll: true });
+    input.select();
+    input.setSelectionRange(0, value.length);
+    return document.execCommand('copy');
+  } catch (_) {
+    return false;
+  } finally {
+    input.remove();
+  }
+}
+
+$('start').addEventListener('click', begin);
+$('again').addEventListener('click', begin);
+async function copyWithFeedback(button, value, successMessage) {
+  const activeRun = run;
+  $('copy').disabled = true;
+  $('share').disabled = true;
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    }
+  } catch (_) {}
+  if (activeRun !== run) return;
+  if (!copied) copied = legacyCopy(value);
+  $('copy').disabled = false;
+  $('share').disabled = false;
+  $('manual').hidden = copied;
+  if (copied) {
+    button.textContent = '已复制 ✓';
+    $('copy-status').textContent = successMessage;
+    button.focus({ preventScroll: true });
+  } else {
+    $('manual-text').value = value;
+    $('copy-status').textContent = '未能自动复制，可以手动复制。';
+    $('manual-text').focus();
+    $('manual-text').select();
+  }
+}
+
+$('copy').addEventListener('click', () => {
+  if (!current) return;
+  const value = '我的外卖备注人格是 ' + current.name + '｜"' + current.quote + '"';
+  return copyWithFeedback($('copy'), value, '已复制，打开朋友圈就能粘贴。');
+});
+$('share').addEventListener('click', () => {
+  if (!current) return;
+  const value = '我刚测了外卖备注人格，我是「' + current.group + '」！你也测测你是哪种 👉 ' + location.href;
+  return copyWithFeedback($('share'), value, '已复制，发给朋友就能测');
+});
+</script>
+</body>
+</html>
